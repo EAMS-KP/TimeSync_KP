@@ -554,25 +554,32 @@
         function handleLogin(event) {
             event.preventDefault();
             
-            const username = document.getElementById('loginUsername').value;
+            const username = document.getElementById('loginUsername').value.trim();
             const password = document.getElementById('loginPassword').value;
+            
+            console.log('Login attempt:', username); // Debug log
+            console.log('Available users:', sampleUsers.map(u => ({username: u.username, status: u.status}))); // Debug log
             
             // Find user by username
             const user = sampleUsers.find(u => u.username === username && u.status === 'active');
             
             if (!user) {
-                alert('Username tidak ditemukan atau akun tidak aktif!');
+                console.log('User not found or inactive'); // Debug log
+                alert(`Username tidak ditemukan atau akun tidak aktif!\n\nUsername yang dicoba: "${username}"\nPastikan username benar dan akun aktif.`);
                 return;
             }
             
             // Verify password
             if (user.password !== password) {
+                console.log('Password mismatch'); // Debug log
                 alert('Password salah!');
                 return;
             }
             
             // Update last login
             user.lastLogin = new Date().toISOString().replace('T', ' ').substring(0, 19);
+            
+            console.log('Login successful for:', user.name); // Debug log
             
             // Login successful
             loginUser(user);
@@ -1183,5 +1190,5 @@
             document.getElementById('loginUsername').focus();
         });
     </script>
-<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'96ee4ebdf36cf4ec',t:'MTc1NTE1MjAyMC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'96ee5fff54b1eb6c',t:'MTc1NTE1MjcyNy4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
