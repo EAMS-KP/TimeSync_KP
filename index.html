@@ -781,17 +781,37 @@
                 name: document.getElementById('userName').value.trim(),
                 username: document.getElementById('userUsername').value.trim(),
                 email: document.getElementById('userEmail').value.trim(),
-                password: document.getElementById('userPassword').value,
+                password: document.getElementById('userPassword').value.trim(),
                 phone: document.getElementById('userPhone').value.trim(),
                 role: document.getElementById('userRole').value,
                 department: document.getElementById('userDepartment').value,
                 position: document.getElementById('userPosition').value.trim()
             };
 
-            // Validation
-            if (!formData.name || !formData.username || !formData.email || !formData.password || 
-                !formData.role || !formData.department || !formData.position) {
-                alert('Semua field yang wajib (*) harus diisi!');
+            // Debug logging
+            console.log('Form data:', formData);
+            console.log('Validation check:', {
+                name: !!formData.name,
+                username: !!formData.username,
+                email: !!formData.email,
+                password: !!formData.password,
+                role: !!formData.role,
+                department: !!formData.department,
+                position: !!formData.position
+            });
+
+            // Validation with detailed error messages
+            const missingFields = [];
+            if (!formData.name) missingFields.push('Nama Lengkap');
+            if (!formData.username) missingFields.push('Username');
+            if (!formData.email) missingFields.push('Email');
+            if (!formData.password) missingFields.push('Password');
+            if (!formData.role) missingFields.push('Role');
+            if (!formData.department) missingFields.push('Channel');
+            if (!formData.position) missingFields.push('Posisi');
+
+            if (missingFields.length > 0) {
+                alert(`Field berikut harus diisi:\n• ${missingFields.join('\n• ')}`);
                 return;
             }
 
@@ -1190,5 +1210,5 @@
             document.getElementById('loginUsername').focus();
         });
     </script>
-<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'96ee5fff54b1eb6c',t:'MTc1NTE1MjcyNy4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'96ee6527f3feeb6c',t:'MTc1NTE1MjkzOC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
